@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+}
+
+@layer components {
+  .tg-card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+
+  .tg-card-hover {
+    @apply rounded-2xl border border-line bg-surface shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-forest-200 hover:shadow-elevated;
+  }
+
+  .tg-input {
+    @apply w-full rounded-xl border border-line-strong bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-forest-500 focus:ring-2 focus:ring-forest-100;
+  }
+
+  .tg-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-forest-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-forest-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .tg-btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .tg-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+
+/* Nibble premium visual refresh — theme only, original layouts and logic preserved */
+@layer base {
+  body { background-color: #F4F6FA; color: #1D2433; }
+}
+@layer components {
+  .tg-card, .tg-card-hover { border-radius: 18px; }
+  .tg-card-hover:hover { border-color: #C7D2FE; }
+  .tg-btn-primary { box-shadow: 0 4px 12px rgba(79,70,229,.12); }
+  .tg-btn-accent { box-shadow: 0 4px 12px rgba(249,115,22,.10); }
+}
+
+/* STREET FEAST — dark neon visual theme. UI styling only; application logic untouched. */
+@layer base {
+  :root { color-scheme: dark; }
+  body { background:#101113 !important; color:#F5F3EF !important; }
+  input, textarea, select { background-color:#202124 !important; color:#F5F3EF !important; border-color:#393A3D !important; }
+  input::placeholder, textarea::placeholder { color:#898A8D !important; }
+}
+@layer components {
+  .tg-card, .tg-card-hover { background:#1B1C1F !important; border-color:#343538 !important; color:#F5F3EF !important; box-shadow:0 8px 28px rgba(0,0,0,.22); }
+  .tg-card-hover:hover { border-color:#FF6B22 !important; box-shadow:0 10px 32px rgba(255,107,34,.12); }
+  .tg-btn-primary, .tg-btn-accent { background:#FF6B22 !important; color:#171513 !important; box-shadow:0 0 18px rgba(255,107,34,.18); }
+  .tg-btn-primary:hover, .tg-btn-accent:hover { background:#FF8748 !important; }
+  .tg-btn-secondary { background:#242528 !important; border-color:#414246 !important; color:#F5F3EF !important; }
+}
+/* Translate existing Tailwind light surfaces into dark panels without changing structure. */
+.bg-canvas { background-color:#101113 !important; }
+.bg-surface, .bg-white { background-color:#1B1C1F !important; }
+.text-ink, .text-slate-900, .text-stone-900 { color:#F5F3EF !important; }
+.text-ink-muted, .text-slate-600, .text-slate-500, .text-stone-500, .text-stone-600 { color:#A6A6AA !important; }
+.border-line, .border-line-strong, .border-slate-200, .border-stone-200, .border-slate-100 { border-color:#343538 !important; }
+.bg-forest-600, .bg-forest-700 { background-color:#FF6B22 !important; }
+.text-forest-600, .text-forest-700 { color:#FF8748 !important; }
+.hover\\:bg-forest-700:hover { background-color:#E95B16 !important; }
+/* Sidebar and top navigation */
+aside, header, footer { background-color:#18191B !important; border-color:#343538 !important; }
+/* Neon highlight links / badges */
+.text-indigo-600, .text-indigo-700 { color:#FF8748 !important; }
+.bg-indigo-50, .bg-orange-50 { background-color:#30231D !important; }
+.border-indigo-100, .border-indigo-200 { border-color:#573A2B !important; }

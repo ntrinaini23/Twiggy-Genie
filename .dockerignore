@@ -1,0 +1,50 @@
+# Version control
+.git
+.gitignore
+
+# Environment files and secrets (never bake credentials into images)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python caches, test artifacts, and virtual environments
+**/__pycache__
+**/*.py[cod]
+**/*$py.class
+.pytest_cache
+**/.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+.venv
+venv
+backend/.venv
+backend/venv
+
+# Node dependencies and local frontend build outputs
+node_modules
+**/node_modules
+frontend/dist
+**/*.tsbuildinfo
+
+# Local SQLite databases, WAL/SHM sidecars, and backups
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.bak
+**/*.backup
+
+# Local user/dish uploads and logs
+backend/uploads
+**/*.log
+
+# IDE and OS metadata
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Local evaluation scripts (not needed in runtime image)
+eval
